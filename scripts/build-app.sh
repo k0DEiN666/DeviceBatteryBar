@@ -13,6 +13,7 @@ BIN="$ROOT/.build/release/DeviceBatteryBar"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/DeviceBatteryBar"
+cp "$ROOT/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -27,6 +28,10 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <string>DeviceBatteryBar</string>
     <key>CFBundleDisplayName</key>
     <string>DeviceBatteryBar</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleVersion</key>

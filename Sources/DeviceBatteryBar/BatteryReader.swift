@@ -311,7 +311,7 @@ final class BatteryReader {
         return result
     }
 
-    private func parseAccessoryPowerOutput(_ text: String) -> [BatteryDevice] {
+    func parseAccessoryPowerOutput(_ text: String) -> [BatteryDevice] {
         let pattern = #"^\s*[-•]\s*(.*?)\s*\(id=([^)]+)\)\s*(\d{1,3})%\s*(.*)$"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.anchorsMatchLines]) else {
             return []
