@@ -42,6 +42,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
+codesign --force --deep --sign - "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
 
-echo "Built: $APP"
-echo "Unsigned build. Developer ID signing and notarization are not configured."
+echo "Built and signed: $APP"
+echo "Ad-hoc signature. Developer ID signing and notarization are not configured."
+

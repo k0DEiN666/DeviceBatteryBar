@@ -29,7 +29,10 @@ jobs:
           fi
           chmod +x scripts/build-app.sh
           ./scripts/build-app.sh
-
+      - name: Verify app signature
+        run: |
+          codesign --verify --deep --strict --verbose=2 dist/DeviceBatteryBar.app
+          codesign -dv --verbose=2 dist/DeviceBatteryBar.app
       - name: Create DMG
         run: |
           mkdir -p dist/dmg
