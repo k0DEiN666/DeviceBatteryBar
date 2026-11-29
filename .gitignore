@@ -1,0 +1,21 @@
+# SwiftPM build products
+.build/
+.swiftpm/
+
+# App bundles and release artifacts
+dist/
+*.app/
+*.dmg
+*.zip
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+
+# Editor / temporary files
+*.swp
+*.tmp
