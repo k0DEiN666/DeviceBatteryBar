@@ -30,23 +30,6 @@ swift build -c release
 
 Готовое приложение появится в `dist/DeviceBatteryBar.app`.
 
-## GitHub Actions и публикация релиза
-
-Workflow находится в `.github/workflows/release.yml`.
-
-1. Отправь обновлённый код в GitHub.
-2. Создай и отправь тег версии, например:
-
-   ```sh
-   git tag v0.3.0
-   git push origin v0.3.0
-   ```
-
-3. В GitHub открой **Actions** и дождись завершения workflow `Build and publish release`.
-4. Workflow на macOS runner запускает тесты, собирает `.app`, упаковывает его в `.dmg` и автоматически прикрепляет DMG к GitHub Release с тем же тегом.
-
-Ручной запуск доступен в **Actions → Build and publish release → Run workflow**. Он создаёт артефакт Actions, но не публикует GitHub Release без тега.
-
 ### Важно о подписи приложения
 
 Текущий workflow собирает неподписанное приложение. Для личного использования его можно проверить локально, но при распространении другим пользователям macOS может показывать предупреждение Gatekeeper. Для полноценной публичной дистрибуции следует отдельно настроить Developer ID signing и Apple notarization через GitHub Secrets.
